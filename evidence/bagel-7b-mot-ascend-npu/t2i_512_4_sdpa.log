@@ -1,0 +1,106 @@
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-21 12:10:12 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-21 12:10:12 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-21 12:10:12 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-21 12:10:12 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-21 12:10:12 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-21 12:10:25 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 12-21 12:10:25 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 12-21 12:10:26 [patch.py:253] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+INFO 12-21 12:10:26 [patch.py:551] inductor factorable-divisibility patch: skipped (upstream already proves it).
+INFO 12-21 12:10:26 [patch.py:630] [cumem-cuda] CuMemAllocator._python_free_callback patched: asleep guard extended to all platforms.
+WARNING 12-21 12:10:30 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+INFO 12-21 12:10:30 [omni_base.py:208] [Omni] Initializing with model /workspace/vllm-omni/models/BAGEL-7B-MoT
+INFO 12-21 12:10:30 [omni_engine_base.py:163] [OmniEngine] Initializing with model /workspace/vllm-omni/models/BAGEL-7B-MoT
+INFO 12-21 12:10:30 [data.py:2279] Parsed attention config from DIFFUSION_ATTENTION_BACKEND 'TORCH_SDPA': default=AttentionSpec(backend='TORCH_SDPA', skip_softmax=None, quant=None, fastvideo_vsa_topk=None, block_sparse=None), per_role={}
+INFO 12-21 12:10:30 [omni_engine_base.py:312] [OmniEngine] Launching Orchestrator thread with 1 stages
+INFO 12-21 12:10:30 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-21 12:10:30 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+INFO 12-21 12:10:30 [initialization.py:434] Loaded OmniTransferConfig with 0 connector configurations
+INFO 12-21 12:10:30 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->0
+WARNING 12-21 12:10:32 [ring_globals.py:97] FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+INFO 12-21 12:10:32 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 12-21 12:10:32 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+WARNING 12-21 12:10:32 [platform.py:494] Model config is missing. Skipping Ascend-specific config updates.
+INFO 12-21 12:10:32 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+INFO 12-21 12:10:32 [diffusion_worker.py:346] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+WARNING 12-21 12:10:34 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-21 12:10:35 [ascend_config.py:332] Dynamic EPLB is False
+INFO 12-21 12:10:35 [ascend_config.py:333] The number of redundant experts is 0
+INFO 12-21 12:10:35 [ascend_config.py:769] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-21 12:10:35 [diffusion_worker.py:358] Worker 0: Initialized device and distributed environment.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-21 12:10:35 [parallel_state.py:610] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+INFO 12-21 12:10:35 [parallel_state.py:652] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[rank0]:[W1221 12:10:36.011748800 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+(DiffusionWorker pid=5664) INFO 12-21 12:10:37 [selector.py:93] Resolved diffusion attention backend 'SDPA' for role='self' via attention_config.default
+(DiffusionWorker pid=5664) Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(DiffusionWorker pid=5664) Multi-thread loading shards:  50% Completed | 1/2 [00:00<00:00,  4.88it/s]
+(DiffusionWorker pid=5664) Multi-thread loading shards: 100% Completed | 2/2 [00:03<00:00,  2.10s/it]
+(DiffusionWorker pid=5664) Multi-thread loading shards: 100% Completed | 2/2 [00:03<00:00,  1.82s/it]
+(DiffusionWorker pid=5664) 
+(DiffusionWorker pid=5664) INFO 12-21 12:10:43 [pipeline_bagel.py:1584] BagelPipeline weight filter kept 1467/1467 tensors (shape mismatches seen: 0)
+(DiffusionWorker pid=5664) INFO 12-21 12:10:45 [diffusers_loader.py:1098] Loading weights took 5.32 seconds
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [diffusion_model_runner.py:352] Model loading took 27.4897 GiB and 10.760588 seconds
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [diffusion_model_runner.py:358] Model runner: Model loaded successfully.
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [diffusion_model_runner.py:449] Model runner: Initialization complete.
+(DiffusionWorker pid=5664) WARNING 12-21 12:10:46 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [manager.py:112] Initializing DiffusionLoRAManager: device=npu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [diffusion_worker.py:316] Worker 0: Initialization complete.
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [uniproc_executor.py:74] Diffusion worker initialized in-process (uniproc executor)
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [diffusion_engine.py:430] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(DiffusionWorker pid=5664) INFO 12-21 12:10:46 [diffusion_engine.py:1421] dummy run to warm up the model
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-21 12:10:59 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-21 12:10:59 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-21 12:10:59 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-21 12:10:59 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-21 12:10:59 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-21 12:11:11 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 12-21 12:11:11 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 12-21 12:11:11 [patch.py:253] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+INFO 12-21 12:11:11 [patch.py:551] inductor factorable-divisibility patch: skipped (upstream already proves it).
+INFO 12-21 12:11:11 [patch.py:630] [cumem-cuda] CuMemAllocator._python_free_callback patched: asleep guard extended to all platforms.
+(DiffusionWorker pid=5664) INFO 12-21 12:11:21 [inline_stage_diffusion_client.py:82] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(DiffusionWorker pid=5664) INFO 12-21 12:11:21 [stage_runtime.py:1210] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(DiffusionWorker pid=5664) INFO 12-21 12:11:21 [orchestrator.py:432] [Orchestrator] Starting event loop
+(DiffusionWorker pid=5664) INFO 12-21 12:11:21 [omni_engine_base.py:344] [OmniEngine] Orchestrator ready with 1 stages
+(DiffusionWorker pid=5664) INFO 12-21 12:11:21 [omni_base.py:227] [Omni] AsyncOmniEngine initialized in 51.29 seconds
+(DiffusionWorker pid=5664) INFO 12-21 12:11:21 [omni_base.py:246] [Omni] Initialized with 1 stages for model /workspace/vllm-omni/models/BAGEL-7B-MoT
+(DiffusionWorker pid=5664) 
+(DiffusionWorker pid=5664) ============================================================
+(DiffusionWorker pid=5664) Generation Configuration:
+(DiffusionWorker pid=5664)   Model: /workspace/vllm-omni/models/BAGEL-7B-MoT
+(DiffusionWorker pid=5664)   Inference steps: 4
+(DiffusionWorker pid=5664)   Cache backend: None (no acceleration)
+(DiffusionWorker pid=5664)   Quantization: None (BF16)
+(DiffusionWorker pid=5664)   Parallel configuration: tensor_parallel_size=deploy/default, ulysses_degree=1, ulysses_mode=strict, ring_degree=1, cfg_parallel_size=1, vae_patch_parallel_size=1, enable_expert_parallel=False.
+(DiffusionWorker pid=5664)   CPU offload: False; CPU Layerwise Offload: False
+(DiffusionWorker pid=5664)   Image size: 512x512
+(DiffusionWorker pid=5664)   deploy-config: vllm_omni/deploy/bagel_single_stage.yaml
+(DiffusionWorker pid=5664) ============================================================
+(DiffusionWorker pid=5664) 
+(DiffusionWorker pid=5664) Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.22s/it]Processed prompts: 100%|██████████| 1/1 [00:01<00:00,  1.22s/it]
+(DiffusionWorker pid=5664) Total generation time: 1.2227 seconds (1222.73 ms)
+(DiffusionWorker pid=5664) INFO 12-21 12:11:22 [text_to_image.py:797] Outputs: [OmniRequestOutput(request_id='0_504aeea6-3e8e-4b73-b6a9-46b13d52fab3', finished=True, stage_id=0, final_output_type='image', prompt_token_ids=None, outputs=[], images=[1 PIL Images], prompt={'prompt': '<|im_start|>A beautiful sunset over mountains<|im_end|>', 'modalities': ['image'], 'mm_processor_kwargs': {'target_h': 512, 'target_w': 512, 'modalities': ['image']}}, latents=None, metrics={'stage_metrics': {'0': {'stage_id': 0, 'final_output_type': 'image', 'finish_reason': None, 'num_tokens_in': 0, 'num_tokens_out': 0, 'stage_gen_time_ms': 1218.9393043518066, 'postprocess_time_ms': 0.0, 'audio_frames': 0, 'audio_sample_rate': 0, 'audio_duration_s': 0.0, 'image_pixels': 262144, 'denoise_step_latency_ms': 304.73482608795166, 'output_unit_type': 'image', 'output_unit_count': 1, 'serving_time_to_first_output_ms': 1219.721794128418, 'image_time_to_first_output_ms': 1218.9061641693115, 'time_per_output_unit_ms': 0.0, 'inter_output_latency_ms': 0.0, 'inter_output_latencies_ms': [], 'vllm_ttft_ms': 0.0, 'vllm_tpot_ms': 0.0, 'vllm_itl_ms': 0.0, 'vllm_itls_ms': [], 'stage_name': 'dit'}}, 'stage_id': 0, 'final_output_type': 'image', 'num_tokens_in': 0, 'num_tokens_out': 0}, multimodal_output={}, custom_output={}, stage_durations={'queue_wait_ms': 0.7978798821568489, 'stage_0_gen_ms': 1218.9393043518066}, peak_memory_mb=30096.0)]
+(DiffusionWorker pid=5664) Saved generated image to /workspace/vllm-omni/evidence_12031_fresh/t2i_512_4_sdpa.png
+(DiffusionWorker pid=5664) INFO 12-21 12:11:22 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator
+(DiffusionWorker pid=5664) INFO 12-21 12:11:22 [orchestrator.py:524] [Orchestrator] Received shutdown signal
+(DiffusionWorker pid=5664) INFO 12-21 12:11:22 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker pid=5664) INFO 12-21 12:11:24 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down
